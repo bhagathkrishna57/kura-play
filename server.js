@@ -6,7 +6,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const Database = require('better-sqlite3');
+const { DatabaseSync } = require('node:sqlite');
 const PORT = process.env.PORT || 3000;
 const isVercel = !!process.env.VERCEL;
 const DATA_DIR = isVercel ? path.join('/tmp', 'kura_data') : path.join(__dirname, 'data');
@@ -28,7 +28,7 @@ if (isVercel && !fs.existsSync(DB_PATH)) {
 }
 
 // Initialize SQLite Database
-const db = new Database(DB_PATH);
+const db = new DatabaseSync(DB_PATH);
 db.exec('PRAGMA journal_mode = WAL;');
 db.exec('PRAGMA foreign_keys = ON;');
 
